@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India AML/CDD Compliance Training</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2D3E7C;
+            --accent: #1B8449;
+            --light-bg: #F5F7FA;
+            --border: #D1D5DB;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light-bg);
+        }
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 { font-size: 2rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .subtitle { font-size: 1rem; opacity: 0.9; }
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 4px;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+        }
+        nav button {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            border: none;
+            border-bottom: 3px solid var(--border);
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        nav button:hover {
+            background: var(--light-bg);
+            color: var(--primary);
+        }
+        nav button.active {
+            border-bottom-color: var(--accent);
+            color: var(--accent);
+            background: #F0F9FF;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem 2rem;
+        }
+        .content-area {
+            display: none;
+        }
+        .content-area.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .page-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .page-header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            border-bottom: 4px solid var(--accent);
+        }
+        .page-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .content {
+            padding: 2rem;
+        }
+        .content h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 0.75rem;
+        }
+        .content h4 {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        .content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        .content ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        .content li {
+            margin-bottom: 0.75rem;
+        }
+        .accordion {
+            margin: 1.5rem 0;
+        }
+        .accordion-item {
+            border: 1px solid var(--border);
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .accordion-header {
+            background: var(--light-bg);
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .accordion-header:hover {
+            background: #E5EBF5;
+        }
+        .accordion-header.active {
+            background: #EBF5FF;
+            color: var(--accent);
+        }
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            padding: 1rem;
+            display: none;
+            background: white;
+        }
+        .accordion-content.active {
+            display: block;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #158C3E;
+        }
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .nav-buttons .btn {
+            flex: 1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+            margin: 1.5rem 0;
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        tr:nth-child(even) {
+            background: var(--light-bg);
+        }
+        .example-box {
+            background: #D1FAE5;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        .key-takeaway {
+            background: var(--light-bg);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .info-card {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+        .info-card h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+            border: none;
+            padding: 0;
+        }
+        .info-card p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin: 0;
+        }
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        footer p { opacity: 0.9; margin: 0.5rem 0; }
+        @media (max-width: 768px) {
+            h1 { font-size: 1.5rem; }
+            nav button { min-width: 100px; font-size: 0.8rem; padding: 0.75rem; }
+            .content { padding: 1rem; }
+            .info-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+    <header>
+        <div class="header-container">
+            <h1>India AML/CDD Compliance Training</h1>
+            <p class="subtitle">Anti-Money Laundering & Customer Due Diligence for Commercial Banks</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="openTab('overview')">Overview</button>
+            <button class="nav-btn" onclick="openTab('module1')">Module 1</button>
+            <button class="nav-btn" onclick="openTab('module2')">Module 2</button>
+            <button class="nav-btn" onclick="openTab('module3')">Module 3</button>
+            <button class="nav-btn" onclick="openTab('module4')">Module 4</button>
+            <button class="nav-btn" onclick="openTab('assessment')">Assessment</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- OVERVIEW -->
+        <div class="content-area active" id="overview">
+            <div class="page-container">
+                <div class="page-header">
+                    <h2>India AML/CDD Compliance Training</h2>
+                    <p>Complete eLearning Course for Commercial Banking Staff</p>
+                </div>
+                <div class="content">
+                    <h3>Course Overview</h3>
+                    <p>This course equips banking staff with knowledge and practical skills to identify suspicious financial activity, understand regulatory distinctions between initial Know Your Customer (KYC) verification and ongoing Customer Due Diligence (CDD), and correctly escalate and report suspicious transactions to the Financial Intelligence Unit-India (FIU-IND).</p>
+                    
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h3>Total Duration</h3>
+                            <p>2.5 hours</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Modules</h3>
+                            <p>4 Core</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Assessment</h3>
+                            <p>Role-Specific</p>
+                        </div>
+                    </div>
+
+                    <h3>Course Modules</h3>
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Module 1: KYC vs. CDD Foundations (15 min)</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Learning Objectives:</strong></p>
+                                <ul>
+                                    <li>Identify the four key components of initial KYC verification</li>
+                                    <li>Differentiate between initial KYC (one-time) and ongoing CDD (continuous)</li>
+                                    <li>Determine beneficial owner identification requirements by customer type</li>
+                                    <li>Classify customers into risk categories</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Module 2: Red Flags (20 min)</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Learning Objectives:</strong></p>
+                                <ul>
+                                    <li>Recall the four legal grounds for suspicion under PMLA</li>
+                                    <li>Identify at least 15 red flags across five categories</li>
+                                    <li>Distinguish between single red flag and reasonable suspicion</li>
+                                    <li>Apply grounds to scenarios</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Module 3: Role-Specific Scenarios (15 min)</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Learning Objectives:</strong></p>
+                                <ul>
+                                    <li>Apply red flags to customer scenarios</li>
+                                    <li>Conduct customer due diligence</li>
+                                    <li>Make appropriate escalation decisions</li>
+                                </ul>
+                                <p style="margin-top: 1rem;"><strong>Roles:</strong> Teller, Loan Officer, Back-Office, Compliance Manager</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Module 4: Escalation & Reporting (15 min)</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <p><strong>Learning Objectives:</strong></p>
+                                <ul>
+                                    <li>Sequence the escalation process</li>
+                                    <li>Apply the 7-working-day STR filing deadline</li>
+                                    <li>Maintain confidentiality under PMLA §43A</li>
+                                    <li>Document decisions for audit readiness</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-primary" onclick="openTab('module1')">Begin Course →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 1 -->
+        <div class="content-area" id="module1">
+            <div class="page-container">
+                <div class="page-header">
+                    <h2>Module 1: KYC vs. CDD Foundations</h2>
+                    <p>Understanding Initial Verification and Ongoing Due Diligence</p>
+                </div>
+                <div class="content">
+                    <h3>Initial Know Your Customer (KYC)</h3>
+                    <p>Know Your Customer verification is a one-time, event-driven process conducted when a customer opens an account.</p>
+                    
+                    <h4>Component 1: Identity Verification</h4>
+                    <p>Identity verification confirms the customer is who they claim to be using reliable, independent sources.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Document</th>
+                                <th>Authority</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Aadhaar</strong></td>
+                                <td>UIDAI</td>
+                                <td>Preferred; includes photo, DOB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PAN</strong></td>
+                                <td>Income Tax</td>
+                                <td>Always acceptable</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Passport</strong></td>
+                                <td>External Affairs</td>
+                                <td>Valid until expiry</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Component 2: Address Verification</h4>
+                    <p>Address verification confirms the customer's current address using utility bills, lease, bank statement, or insurance policy (not older than 3 months).</p>
+
+                    <h4>Component 3: Beneficial Owner Identification</h4>
+                    <p>Beneficial owner (BO) is a natural person who directly or indirectly owns, controls, or profits from the account.</p>
+                    
+                    <div class="example-box">
+                        <strong>Example:</strong> Partnership "ABC Trading" has Amit (40%), Bhavna (35%), Chitra (25%). All three are BOs requiring KYC verification.
+                    </div>
+
+                    <h4>Component 4: Risk Categorization</h4>
+                    <p>Risk categorization assigns customers to Low, Medium, or High risk based on money laundering probability. This determines CDD intensity.</p>
+
+                    <h3>Ongoing Customer Due Diligence (CDD)</h3>
+                    <p>Ongoing CDD is continuous monitoring throughout the customer's banking relationship. Unlike KYC, CDD is not a one-time event — it is mandatory and continuous.</p>
+
+                    <div class="key-takeaway">
+                        <strong>Critical Distinction:</strong> KYC is verification at account opening. CDD is monitoring during account operation. Both are legally required and separate.
+                    </div>
+
+                    <h4>Transaction Monitoring</h4>
+                    <p>Transaction monitoring is continuous observation of customer activity to detect patterns that deviate from the declared profile. Establish baseline → compare transactions → flag deviations → conduct CDD investigation → close or escalate.</p>
+
+                    <h4>Beneficial Owner Re-verification</h4>
+                    <p>Any ownership structure changes require immediate BO re-verification: new shareholder, director changes, partnership changes, CEO/CFO changes, company merger, or trust modification.</p>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="openTab('overview')">← Back</button>
+                        <button class="btn btn-primary" onclick="openTab('module2')">Module 2 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 2 -->
+        <div class="content-area" id="module2">
+            <div class="page-container">
+                <div class="page-header">
+                    <h2>Module 2: Red Flags & Suspicious Transactions</h2>
+                    <p>Recognizing Indicators and Legal Grounds for Suspicion</p>
+                </div>
+                <div class="content">
+                    <h3>Four Legal Grounds for Suspicious Transactions</h3>
+                    <p>Under PMLA Rule 2(1)(g), a suspicious transaction involves:</p>
+
+                    <h4>Ground (a): Proceeds of Crime</h4>
+                    <p>Funds from illegal activity. Indicators: Income-deposit mismatch, vague source, activity inconsistent with occupation.</p>
+
+                    <h4>Ground (b): Unusual or Unjustified Complexity</h4>
+                    <p>Unnecessarily complex transactions designed to obscure source/destination. Indicators: Structuring, shell company layers, circular flows.</p>
+
+                    <h4>Ground (c): No Economic Rationale</h4>
+                    <p>Transaction makes no business or personal sense. Indicators: Unknown beneficiary, disproportionate amounts, rapid cash-to-transfer cycles.</p>
+
+                    <h4>Ground (d): Terrorism Financing</h4>
+                    <p>Funds linked to designated terrorists. Indicators: Customer on PMLA Schedule, high-risk jurisdictions, NGOs with anonymous transfers.</p>
+
+                    <h3>21 Red Flags by Category</h3>
+
+                    <h4>Category 1: Cash Deposit (5 flags)</h4>
+                    <ul>
+                        <li>Large cash, no documented source</li>
+                        <li>Cash immediately wired overseas</li>
+                        <li>Structuring (deposits just below ₹10L)</li>
+                        <li>Multiple same-day deposits across branches</li>
+                        <li>Foreign currency or damaged bills</li>
+                    </ul>
+
+                    <h4>Category 2: Account Activity (5 flags)</h4>
+                    <ul>
+                        <li>Sudden behavior change</li>
+                        <li>Circular/rapid fund flows</li>
+                        <li>Round-number transactions</li>
+                        <li>Frequent international wires</li>
+                        <li>Multiple inflows, single sweep outflow</li>
+                    </ul>
+
+                    <h4>Category 3: Beneficiary (5 flags)</h4>
+                    <ul>
+                        <li>Shell company indicators</li>
+                        <li>Beneficiary name variations</li>
+                        <li>Transfers to high-risk jurisdictions</li>
+                        <li>Shell company clusters</li>
+                        <li>No discernible business relationship</li>
+                    </ul>
+
+                    <h4>Category 4: Customer Behavior (5 flags)</h4>
+                    <ul>
+                        <li>Requests reporting limits</li>
+                        <li>Reluctance to update KYC</li>
+                        <li>Vague/evasive answers</li>
+                        <li>Politically Exposed Person (PEP) background</li>
+                        <li>Multiple names/accounts without reason</li>
+                    </ul>
+
+                    <h4>Category 5: Cross-Border (1 flag)</h4>
+                    <ul>
+                        <li>High-risk jurisdiction involvement</li>
+                    </ul>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="openTab('module1')">← Module 1</button>
+                        <button class="btn btn-primary" onclick="openTab('module3')">Module 3 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 3 -->
+        <div class="content-area" id="module3">
+            <div class="page-container">
+                <div class="page-header">
+                    <h2>Module 3: Role-Specific Scenarios</h2>
+                    <p>Apply Red Flags and Legal Grounds to Real Situations</p>
+                </div>
+                <div class="content">
+                    <h3>Scenario 1: Cash Deposit with No Documentation</h3>
+                    <p><strong>Situation:</strong> Ms. Priya deposits ₹18L in cash, claiming it's from her inheritance.</p>
+                    <p><strong>Context:</strong> Retired teacher, account open 8 years, receives ₹15K/month pension, typical expenses ₹2-3K/month.</p>
+                    <p><strong>Red Flag:</strong> Category 1 - Large cash deposit inconsistent with account history.</p>
+                    <p><strong>Your Action:</strong> Accept the deposit but request supporting documentation (estate letter, property deed, tax return) within 7 days. If she cannot provide documentation, escalate to Compliance Officer.</p>
+
+                    <h3>Scenario 2: Income Verification Mismatch</h3>
+                    <p><strong>Situation:</strong> Rohan applies for ₹20L loan, claims ₹50L annual income, but ITR shows ₹8L.</p>
+                    <p><strong>Context:</strong> Bank statements show monthly ₹2-3L transfers from "friends" with memo "Loan," "Gift," "Family support".</p>
+                    <p><strong>Red Flags:</strong> Category 3 (no economic rationale) + Category 4 (vague explanations).</p>
+                    <p><strong>Your Action:</strong> Request documentation of the ₹42L income gap. Ask the "friends" to confirm transfer nature (gift, loan, repayment). If vague, decline the loan and escalate.</p>
+
+                    <h3>Scenario 3: Velocity Spike</h3>
+                    <p><strong>Situation:</strong> Over 5 days: 12 inbound wires of ₹8.5L each from 12 suppliers → 10 outbound wires of ₹8L each to same Mauritius company. Money cycles in/out within 4-12 hours.</p>
+                    <p><strong>Context:</strong> Medium-risk account, stated business: import-export textiles. CDD last updated 8 months ago (overdue).</p>
+                    <p><strong>Red Flags:</strong> Category 2 (circular flows) + Category 1 (round amounts) + Category 3 (shell company to Mauritius).</p>
+                    <p><strong>Your Action:</strong> Request trade documentation (bills of lading, commercial invoices). If missing or incomplete, escalate for potential STR filing.</p>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="openTab('module2')">← Module 2</button>
+                        <button class="btn btn-primary" onclick="openTab('module4')">Module 4 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 4 -->
+        <div class="content-area" id="module4">
+            <div class="page-container">
+                <div class="page-header">
+                    <h2>Module 4: Escalation, Reporting & Documentation</h2>
+                    <p>Formal Procedures for STR Filing and Compliance</p>
+                </div>
+                <div class="content">
+                    <h3>The Escalation Chain</h3>
+                    <ul>
+                        <li><strong>Front-line staff:</strong> Identify red flag → Conduct CDD → Escalate to Compliance Officer with memo</li>
+                        <li><strong>Compliance Officer:</strong> Review, investigate, form independent suspicion</li>
+                        <li><strong>STR Filing:</strong> File within 7 working days if suspicion confirmed</li>
+                    </ul>
+
+                    <h3>STR Filing Timeline</h3>
+                    <p><strong>7 Working Days:</strong> Business days only (weekends, bank holidays excluded). Clock starts from Compliance Officer's suspicion formation, NOT transaction date.</p>
+                    <p><strong>File through:</strong> FIU-IND FINGate 2.0 portal with customer KYC, transaction details, red flags, CDD findings, and suspicion rationale.</p>
+
+                    <h3>Confidentiality — PMLA §43A</h3>
+                    <ul>
+                        <li><strong>DO NOT:</strong> Inform customer of suspicion or STR filing. This is "tipping off" — a crime.</li>
+                        <li><strong>DO NOT:</strong> Discuss with customer's associates or third parties.</li>
+                        <li><strong>CAN:</strong> Continue normal banking services unless account frozen by compliance/law enforcement.</li>
+                        <li><strong>VIOLATION PENALTY:</strong> ₹5 lakh fine + imprisonment under PMLA §43A.</li>
+                    </ul>
+
+                    <h3>Record-Keeping</h3>
+                    <p><strong>Retention:</strong> 5 years minimum for all KYC, escalation memos, CDD files, STR confirmations.</p>
+                    <p><strong>Audit Readiness:</strong> Clear documentation showing: what red flag was identified, when CDD was conducted, what customer said, how you assessed suspicion, why you escalated (or didn't).</p>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="openTab('module3')">← Module 3</button>
+                        <button class="btn btn-primary" onclick="openTab('assessment')">Assessment →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASSESSMENT -->
+        <div class="content-area" id="assessment">
+            <div class="page-container">
+                <div class="page-header">
+                    <h2>Final Assessment</h2>
+                    <p>Scenario-Based Exam</p>
+                </div>
+                <div class="content">
+                    <h3>Congratulations!</h3>
+                    <p>You have completed the India AML/CDD Compliance Training Course.</p>
+                    <p><strong>Topics Covered:</strong></p>
+                    <ul>
+                        <li>✓ Four KYC components and beneficial owner identification</li>
+                        <li>✓ KYC vs. CDD distinctions and risk categorization</li>
+                        <li>✓ 21 red flags across five categories</li>
+                        <li>✓ Four legal grounds for suspicious transactions</li>
+                        <li>✓ Real-world scenarios and escalation procedures</li>
+                        <li>✓ STR filing timeline and confidentiality obligations</li>
+                    </ul>
+                    <p><strong>Regulatory Framework:</strong> RBI KYC Directions 2025, PMLA 2002, FIU-IND Guidelines</p>
+                    <p style="margin-top: 2rem; font-size: 1.2rem; font-weight: bold; color: var(--accent);">Course Complete! ✓</p>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="openTab('module4')">← Module 4</button>
+                        <button class="btn btn-primary" onclick="openTab('overview')">Back to Overview</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>India AML/CDD Compliance Training Course | Regulatory Framework: RBI KYC Directions 2025 & PMLA 2002</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Portfolio Project | Interactive eLearning</p>
+    </footer>
+
+    <script>
+        function openTab(tabName) {
+            const contents = document.querySelectorAll('.content-area');
+            contents.forEach(c => c.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const tabs = ['overview', 'module1', 'module2', 'module3', 'module4', 'assessment'];
+            const current = tabs.indexOf(tabName);
+            const progress = ((current + 1) / tabs.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+
+            window.scrollTo(0, 0);
+        }
+
+        function toggleAccordion(element) {
+            element.classList.toggle('active');
+            element.nextElementSibling.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
